@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10152b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="MIND TEST — bilingual brain challenge game. Play logic, memory, number and visual puzzles.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MIND TEST">
+<title>MIND TEST — Genius Challenge</title>
+<style>
+:root{--bg:#10152b;--panel:#1b2342;--line:#3b4a78;--cyan:#65e8ff;--gold:#ffd36b;--pink:#ff83b8;--green:#7ff0b0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#344a78 0,#171e3a 43%,#0b1021 100%);color:#f5f7ff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px}
+#app{width:min(100%,760px);min-height:min(820px,96vh);position:relative;overflow:hidden;border:1px solid #7285c455;border-radius:26px;background:linear-gradient(155deg,#1b2545ed,#10172ded);box-shadow:0 30px 90px #0009}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #ffffff14}
+.brand{font-weight:1000;letter-spacing:.15em;font-size:17px}.brand span{color:var(--cyan)}.tag{font-size:9px;color:#9eafd0;letter-spacing:.25em;margin-top:3px}
+.pill{border:1px solid #7187b855;border-radius:30px;padding:7px 11px;color:#b8c9e7;font-size:11px;font-weight:800}
+main{padding:clamp(18px,4vw,34px);max-width:680px;margin:auto}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:28px 0 14px}
+.orb{width:112px;height:112px;margin:0 auto 20px;border-radius:34px;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#384f86,#18254a);border:1px solid #8ceeff66;box-shadow:0 0 45px #4ce3ff24,inset 0 1px #fff3;transform:rotate(-7deg)}
+h1{font-size:clamp(35px,8vw,58px);line-height:.95;margin:0;letter-spacing:-.05em}h1 em{font-style:normal;color:var(--cyan)}
+.sub{color:#b6c4e0;line-height:1.6;font-size:14px;max-width:490px;margin:16px auto}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:24px 0}
+.feature{padding:13px 8px;border:1px solid #7287bb38;background:#ffffff08;border-radius:14px;text-align:center}.feature b{display:block;font-size:13px;margin:5px 0}.feature small{color:#9eafd0;font-size:10px}
+button{font:inherit;cursor:pointer;border:0}
+.primary{width:100%;padding:16px;border-radius:14px;color:#0b1930;font-weight:1000;letter-spacing:.13em;text-transform:uppercase;background:linear-gradient(100deg,#7cf0ff,#8ebaff 55%,#c7a8ff);box-shadow:0 5px 0 #405c9c,0 14px 30px #54cfff22}
+.primary:active,.choice:active{transform:translateY(2px)}
+.section-title{display:flex;justify-content:space-between;align-items:center;color:#a9bddf;font-size:11px;letter-spacing:.17em;font-weight:900;margin:4px 0 12px}
+.progress{height:7px;background:#090f22;border-radius:20px;overflow:hidden;margin-bottom:24px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#5feaff,#ba9aff);transition:width .25s}
+.meta{display:flex;gap:8px;justify-content:space-between;margin-bottom:12px}.meta span{font-size:11px;color:#a8b8d7}
+.question-card{border:1px solid #8195c34d;border-radius:20px;padding:clamp(18px,4vw,28px);background:linear-gradient(145deg,#27345a99,#111a35cc);box-shadow:inset 0 1px #fff1}
+.category{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:1000}
+.question{font-size:clamp(20px,4vw,27px);font-weight:850;line-height:1.3;margin:13px 0 20px}
+.visual{min-height:100px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 20px;font-size:clamp(25px,6vw,40px);letter-spacing:.06em}
+.tile{width:54px;height:54px;border-radius:13px;display:grid;place-items:center;border:1px solid #8ca5db55;background:linear-gradient(145deg,#344976,#1a2749);box-shadow:0 5px 12px #0004;font-size:27px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.choice{padding:15px 10px;border-radius:13px;border:1px solid #7187b855;background:#ffffff0a;color:#f4f7ff;font-weight:850;font-size:16px;min-height:54px;transition:.15s}
+.choice:hover{border-color:var(--cyan);background:#65e8ff16}
+.choice.correct{background:#1b684b;border-color:#78ffc0}.choice.wrong{background:#702d4c;border-color:#ff83b8}
+.feedback{min-height:26px;margin:12px 0 0;text-align:center;font-size:13px;font-weight:800;color:var(--green)}
+.action-row{display:flex;gap:10px;margin-top:14px}.secondary{flex:1;padding:13px;border:1px solid #7187b855;border-radius:12px;background:#ffffff0a;color:#dce8ff;font-weight:800}
+.result{text-align:center;padding:18px 0}.score-ring{width:150px;height:150px;border-radius:50%;margin:20px auto;display:grid;place-items:center;background:radial-gradient(circle at center,#182341 58%,transparent 60%),conic-gradient(var(--cyan) var(--score),#334061 0);box-shadow:0 0 40px #4ce3ff20}
+.score-ring b{font-size:36px}.score-ring small{display:block;color:#a9bddf;font-size:10px;letter-spacing:.15em}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.result-grid div{padding:13px 5px;border:1px solid #7187b844;border-radius:13px;background:#ffffff08}.result-grid b{display:block;font-size:20px}.result-grid small{font-size:9px;color:#a9bddf;letter-spacing:.12em}
+.note{color:#a9bddf;font-size:12px;line-height:1.5;text-align:center;margin:14px 0}
+@media(max-width:480px){body{padding:0}#app{min-height:100vh;border-radius:0;border:0}.features{gap:6px}.feature{padding:10px 5px}.options{gap:8px}.choice{padding:13px 7px}}
+.install-btn{display:none;margin:10px auto 0;padding:11px 16px;border-radius:12px;border:1px solid #65e8ff66;background:#65e8ff16;color:#dffaff;font-weight:800;width:100%}.install-btn.show{display:block}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div><div class="brand">MIND <span>TEST</span></div><div class="tag" id="brandTag">GENIUS CHALLENGE · TRAIN YOUR BRAIN</div></div><div style="display:flex;align-items:center;gap:7px"><button id="langToggle" class="pill" style="background:#ffffff0a;color:#dce8ff">हिंदी</button><div class="pill" id="topBest">BEST 0</div></div></header>
+<main>
+<section class="screen active" id="home">
+ <div class="hero"><div class="orb">🧠</div><h1 id="homeHeadline">THINK <em>FASTER.</em><br>THINK SMARTER.</h1><p class="sub" id="homeIntro">A quick-fire brain challenge with logic puzzles, number patterns, memory, visual reasoning and trick questions. Can you earn the Genius title?</p></div>
+ <div class="features">
+  <div class="feature">🔢<b>Logic</b><small>Patterns & numbers</small></div>
+  <div class="feature">👁️<b>Visual</b><small>Spot the answer</small></div>
+  <div class="feature">⚡<b>Speed</b><small>Beat the clock</small></div>
+ </div>
+ <button class="primary" id="start">START TEST</button>
+ <button class="install-btn" id="installBtn">⬇ INSTALL MIND TEST APP</button>
+ <p class="note" id="homeDetails">10 questions · 15 seconds each · Desktop and mobile friendly</p>
+</section>
+<section class="screen" id="quiz">
+ <div class="section-title"><span>GENIUS CHALLENGE</span><span id="qCount">QUESTION 1 / 10</span></div>
+ <div class="progress"><div id="progress"></div></div>
+ <div class="meta"><span id="cat">LOGIC</span><span>⏱ <b id="timer">15</b>s</span><span>⭐ <b id="liveScore">0</b></span></div>
+ <div class="question-card">
+  <div class="category" id="kind">NUMBER LOGIC</div>
+  <div class="question" id="question">What comes next?</div>
+  <div class="visual" id="visual"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+ </div>
+ <div class="action-row"><button class="secondary" id="quit">QUIT TEST</button><button class="secondary" id="skip">SKIP QUESTION →</button></div>
+</section>
+<section class="screen" id="result">
+ <div class="result">
+  <div class="eyebrow" id="resultComplete" style="color:var(--cyan);font-size:10px;letter-spacing:.25em;font-weight:1000">TEST COMPLETE</div>
+  <h1 id="rank">BRAIN <em>BUILDER</em></h1>
+  <div class="score-ring" id="ring"><div><b id="finalScore">0</b><small>POINTS</small></div></div>
+  <p class="sub" id="message">Great effort. Keep training your brain!</p>
+  <div class="result-grid"><div><b id="correct">0/10</b><small id="correctLabel">CORRECT</small></div><div><b id="accuracy">0%</b><small id="accuracyLabel">ACCURACY</small></div><div><b id="bestScore">0</b><small id="bestLabel">BEST SCORE</small></div></div>
+  <button class="primary" id="retry">PLAY AGAIN</button>
+  <p class="note" id="savedNote">Your best score is saved on this device.</p>
+ </div>
+</section>
+</main>
+</div>
+<script>
+
+const HINDI = {
+  brandTag:'जीनियस चैलेंज · अपने दिमाग को ट्रेन करें',
+  best:'सर्वश्रेष्ठ',
+  headline:'तेज़ सोचें।<br>बेहतर सोचें।',
+  intro:'लॉजिक, नंबर पैटर्न, याददाश्त, विज़ुअल रीजनिंग और मज़ेदार पहेलियों का तेज़ टेस्ट। क्या आप जीनियस बन सकते हैं?',
+  logic:'लॉजिक', patterns:'पैटर्न और नंबर', visual:'विज़ुअल', spot:'सही जवाब पहचानें', speed:'रफ़्तार', clock:'समय से पहले जवाब दें',
+  start:'टेस्ट शुरू करें', details:'10 सवाल · हर सवाल के लिए 15 सेकंड · मोबाइल और कंप्यूटर पर खेलें',
+  challenge:'जीनियस चैलेंज', question:'सवाल', time:'समय', points:'अंक',
+  quit:'टेस्ट छोड़ें', skip:'अगला सवाल →', complete:'टेस्ट पूरा हुआ', correct:'सही', accuracy:'सटीकता', bestScore:'सर्वश्रेष्ठ स्कोर',
+  retry:'दोबारा खेलें', saved:'आपका सर्वश्रेष्ठ स्कोर इसी डिवाइस में सेव होता है।',
+  correctMsg:'✓ सही जवाब! +', pointsSuffix:' अंक', timeUp:'समय समाप्त!', wrong:'सही जवाब नहीं। ',
+  genius:'जीनियस', geniusMsg:'आपकी पैटर्न और लॉजिक समझ शानदार है।',
+  master:'ब्रेन मास्टर', masterMsg:'बहुत बढ़िया! आपने अधिकतर चुनौतियाँ हल कीं।',
+  thinker:'स्मार्ट थिंकर', thinkerMsg:'अच्छा प्रयास। थोड़ी और प्रैक्टिस से आपकी सोच और तेज़ होगी।',
+  builder:'ब्रेन बिल्डर', builderMsg:'प्रैक्टिस जारी रखें। हर चुनौती सीखने का मौका है।',
+  install:'⬇ MIND TEST ऐप इंस्टॉल करें'
+};
+const HQUESTIONS = [
+ ['नंबर लॉजिक','सीरीज़ में अगला नंबर क्या होगा?','2　4　8　16　?',['24','30','32','34'],'हर नंबर दोगुना हो रहा है: 16 × 2 = 32।'],
+ ['तेज़ गणित','एक बैट और बॉल की कुल कीमत ₹110 है। बैट की कीमत बॉल से ₹100 अधिक है। बॉल की कीमत कितनी है?','कुल ₹110',['₹5','₹10','₹15','₹20'],'बॉल ₹5 की और बैट ₹105 का है। कुल ₹110।'],
+ ['अलग चीज़ पहचानें','इनमें से कौन बाकी से अलग है?','',['त्रिभुज','वर्ग','वृत्त','घन'],'घन 3D है। बाकी आकृतियाँ 2D हैं।'],
+ ['नंबर पैटर्न','खाली जगह में कौन-सा नंबर आएगा?','3　6　11　18　27　?',['34','36','38','40'],'अंतर +3, +5, +7, +9 और फिर +11 है। जवाब 38।'],
+ ['याददाश्त और ध्यान','इस कोड को याद रखें। कौन-सा विकल्प बिल्कुल वैसा ही है?','🔺　🔵　⭐　🟩　🔶',['🔺 🔵 ⭐ 🟩 🔶','🔺 ⭐ 🔵 🟩 🔶','🔵 🔺 ⭐ 🔶 🟩','🔺 🔵 🟩 ⭐ 🔶'],'सही क्रम: त्रिभुज, नीला गोला, सितारा, हरा वर्ग और हीरा।'],
+ ['शब्दों का लॉजिक','LISTEN के अक्षरों को बदलकर कौन-सा शब्द बनता है?','L I S T E N',['SILENT','LITTLE','ENLISTED','TINSELLED'],'LISTEN और SILENT में वही छह अक्षर हैं।'],
+ ['आकार की समझ','घड़ी में 3:00 बजे हैं। घंटे और मिनट की सुई के बीच कितना कोण है?','🕒',['45°','60°','90°','120°'],'3 बजे दोनों सुइयों के बीच 90° का कोण होता है।'],
+ ['पहेली','जितना ज़्यादा आप लेते हैं, उतना ज़्यादा पीछे छोड़ते हैं। वे क्या हैं?','',['सिक्के','कदमों के निशान','तस्वीरें','साँसें'],'जितने कदम चलते हैं, उतने पैरों के निशान पीछे छूटते हैं।'],
+ ['नंबर लॉजिक','अगर 5 मशीनें 5 मिनट में 5 खिलौने बनाती हैं, तो 100 मशीनें 100 खिलौने कितने समय में बनाएँगी?','⚙️ × 5 → 5 खिलौने / 5 मिनट',['5 मिनट','20 मिनट','100 मिनट','500 मिनट'],'हर मशीन 5 मिनट में एक खिलौना बनाती है। इसलिए 100 मशीनें 5 मिनट में 100 खिलौने बनाएँगी।'],
+ ['चालाक पहेली','एक किसान के पास 17 भेड़ें हैं। 9 को छोड़कर बाकी सब भाग गईं। कितनी बचीं?','🐑 🐑 🐑 …',['8','9','17','26'],'“9 को छोड़कर बाकी सब” का मतलब 9 भेड़ें बचीं।'],
+ ['पैटर्न','कौन-सा नंबर बाकी से अलग है?','2　3　5　9　11',['2','3','9','11'],'9 अभाज्य संख्या नहीं है। बाकी सभी अभाज्य हैं।'],
+ ['लॉजिक','दौड़ में आप दूसरे स्थान वाले व्यक्ति को पीछे छोड़ देते हैं। अब आप किस स्थान पर हैं?','🏃　🏃　🏃',['पहले','दूसरे','तीसरे','चौथे'],'आप दूसरे स्थान वाले की जगह लेते हैं, इसलिए आप दूसरे स्थान पर हैं।']
+];
+
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const bank=[
+{cat:'NUMBER LOGIC',q:'What number comes next in the sequence?',v:'2　4　8　16　?',o:['24','30','32','34'],a:2,why:'Each number is doubled: 16 × 2 = 32.'},
+{cat:'QUICK MATH',q:'A bat and a ball cost ₹110 together. The bat costs ₹100 more than the ball. What does the ball cost?',v:'₹110 total',o:['₹5','₹10','₹15','₹20'],a:0,why:'The ball costs ₹5 and the bat ₹105. Together they cost ₹110.'},
+{cat:'ODD ONE OUT',q:'Which item does NOT belong with the others?',v:'',o:['Triangle','Square','Circle','Cube'],a:3,why:'A cube is 3D. The others are 2D shapes.'},
+{cat:'NUMBER PATTERN',q:'Find the missing number.',v:'3　6　11　18　27　?',o:['34','36','38','40'],a:2,why:'The gaps are +3, +5, +7, +9, then +11. Answer: 38.'},
+{cat:'MEMORY & FOCUS',q:'Remember this code for a moment. Which option matches it?',v:'🔺　🔵　⭐　🟩　🔶',o:['🔺 🔵 ⭐ 🟩 🔶','🔺 ⭐ 🔵 🟩 🔶','🔵 🔺 ⭐ 🔶 🟩','🔺 🔵 🟩 ⭐ 🔶'],a:0,why:'The exact order is triangle, blue circle, star, green square, diamond.'},
+{cat:'WORD LOGIC',q:'Which word can be made by rearranging the letters in LISTEN?',v:'L I S T E N',o:['SILENT','LITTLE','ENLISTED','TINSELLED'],a:0,why:'LISTEN and SILENT use exactly the same six letters.'},
+{cat:'SPATIAL REASONING',q:'A clock shows 3:00. What is the angle between the hour and minute hands?',v:'🕒',o:['45°','60°','90°','120°'],a:2,why:'At 3:00, the hands are one quarter-turn apart: 90°.'},
+{cat:'CLASSIC RIDDLE',q:'The more you take, the more you leave behind. What are they?',v:'',o:['Coins','Footsteps','Photographs','Breaths'],a:1,why:'When you take steps, you leave footprints behind.'},
+{cat:'NUMBER LOGIC',q:'If 5 machines make 5 toys in 5 minutes, how long do 100 machines take to make 100 toys?',v:'⚙️ × 5 → 5 toys / 5 min',o:['5 minutes','20 minutes','100 minutes','500 minutes'],a:0,why:'Each machine makes one toy in five minutes. 100 machines make 100 toys in five minutes.'},
+{cat:'GENIUS TRICK',q:'A farmer has 17 sheep. All but 9 run away. How many are left?',v:'🐑 🐑 🐑 …',o:['8','9','17','26'],a:1,why:'“All but 9” means 9 sheep remain.'},
+{cat:'PATTERN',q:'Which number is the odd one out?',v:'2　3　5　9　11',o:['2','3','9','11'],a:2,why:'9 is not a prime number. The others are prime.'},
+{cat:'LOGIC',q:'You pass the person in second place in a race. What place are you in now?',v:'🏃　🏃　🏃',o:['First','Second','Third','Fourth'],a:1,why:'You take the second-place runner’s position, so you are second.'}
+];
+let questions=[],index=0,score=0,correct=0,time=15,timer=null,locked=false,best=+(localStorage.getItem('mindTestBest')||0);
+let language=localStorage.getItem('mindTestLanguage')||'en';
+let deferredInstall=null;
+const originalBank=bank.map(q=>({...q,o:[...q.o]}));
+function setLanguage(lang){
+ language=lang;localStorage.setItem('mindTestLanguage',lang);
+ const hi=lang==='hi';
+ document.documentElement.lang=hi?'hi':'en';
+ $('langToggle').textContent=hi?'English':'हिंदी';
+ $('brandTag').textContent=hi?HINDI.brandTag:'GENIUS CHALLENGE · TRAIN YOUR BRAIN';
+ $('topBest').textContent=(hi?HINDI.best:'BEST')+' '+best;
+ $('homeHeadline').innerHTML=hi?HINDI.headline:'THINK <em>FASTER.</em><br>THINK SMARTER.';
+ $('homeIntro').textContent=hi?HINDI.intro:'A quick-fire brain challenge with logic puzzles, number patterns, memory, visual reasoning and trick questions. Can you earn the Genius title?';
+ const labels=hi?[[HINDI.logic,HINDI.patterns],[HINDI.visual,HINDI.spot],[HINDI.speed,HINDI.clock]]:[['🔢','Patterns & numbers'],['👁️','Spot the answer'],['⚡','Beat the clock']];
+ document.querySelectorAll('.feature').forEach((el,i)=>{const b=el.querySelector('b'),s=el.querySelector('small');if(hi){b.textContent=labels[i][0];s.textContent=labels[i][1]}else{b.textContent=['Logic','Visual','Speed'][i];s.textContent=['Patterns & numbers','Spot the answer','Beat the clock'][i]}});
+ $('start').textContent=hi?HINDI.start:'START TEST';
+ $('homeDetails').textContent=hi?HINDI.details:'10 questions · 15 seconds each · Desktop and mobile friendly';
+ $('installBtn').textContent=hi?HINDI.install:'⬇ INSTALL MIND TEST APP';
+ $('quit').textContent=hi?HINDI.quit:'QUIT TEST';
+ $('skip').textContent=hi?HINDI.skip:'SKIP QUESTION →';
+ $('resultComplete').textContent=hi?HINDI.complete:'TEST COMPLETE';
+ $('correctLabel').textContent=hi?HINDI.correct:'CORRECT';
+ $('accuracyLabel').textContent=hi?HINDI.accuracy:'ACCURACY';
+ $('bestLabel').textContent=hi?HINDI.bestScore:'BEST SCORE';
+ $('retry').textContent=hi?HINDI.retry:'PLAY AGAIN';
+ $('savedNote').textContent=hi?HINDI.saved:'Your best score is saved on this device.';
+ bank.forEach((q,i)=>{const h=HQUESTIONS[i];if(hi){q.cat=h[0];q.q=h[1];q.v=h[2];q.o=h[3];q.why=h[4]}else{Object.assign(q,originalBank[i])}});
+ if($('quiz').classList.contains('active')&&!locked)render();
+}
+
+$('topBest').textContent=(language==='hi'?HINDI.best:'BEST')+' '+best;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(){questions=shuffle(bank).slice(0,10);index=0;score=0;correct=0;show('quiz');render()}
+function render(){
+ locked=false;time=15;$('timer').textContent=time;$('qCount').textContent=(language==='hi'?'सवाल ':'QUESTION ')+(index+1)+' / 10';$('progress').style.width=(index/10*100)+'%';$('liveScore').textContent=score;
+ const q=questions[index];$('cat').textContent=q.cat;$('kind').textContent=q.cat;$('question').textContent=q.q;$('visual').textContent=q.v;$('feedback').textContent='';
+ const opts=$('options');opts.innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'.  '+v;b.onclick=()=>answer(i);opts.appendChild(b)});
+ clearInterval(timer);timer=setInterval(()=>{time--;$('timer').textContent=time;if(time<=0){clearInterval(timer);answer(-1)}},1000)
+}
+function answer(n){if(locked)return;locked=true;clearInterval(timer);let q=questions[index],buttons=[...$('options').children];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');if(i===n&&n!==q.a)b.classList.add('wrong')});
+ if(n===q.a){correct++;let points=100+time*5;score+=points;$('feedback').textContent=language==='hi'?'✓ '+HINDI.correctMsg+points+HINDI.pointsSuffix:'✓ CORRECT! +'+points+' POINTS';$('feedback').style.color='var(--green)'}else{$('feedback').textContent=language==='hi'?(n===-1?HINDI.timeUp+' '+q.why:HINDI.wrong+q.why):(n===-1?'TIME UP! '+q.why:'NOT QUITE. '+q.why);$('feedback').style.color='var(--pink)'}
+ $('liveScore').textContent=score;$('skip').textContent=index===9?'SEE RESULTS →':'NEXT QUESTION →';
+ setTimeout(()=>{index++;if(index>=10)finish();else{$('skip').textContent='SKIP QUESTION →';render()}},1350)
+}
+function finish(){clearInterval(timer);best=Math.max(best,score);localStorage.setItem('mindTestBest',best);$('topBest').textContent=(language==='hi'?HINDI.best:'BEST')+' '+best;$('finalScore').textContent=score;$('correct').textContent=correct+'/10';$('accuracy').textContent=Math.round(correct/10*100)+'%';$('bestScore').textContent=best;$('ring').style.setProperty('--score',(score/1500*100)+'%');
+ let rank=language==='hi'?(correct>=9?[HINDI.genius,HINDI.geniusMsg]:correct>=7?[HINDI.master,HINDI.masterMsg]:correct>=5?[HINDI.thinker,HINDI.thinkerMsg]:[HINDI.builder,HINDI.builderMsg]):(correct>=9?['GENIUS','You have an exceptional eye for patterns and logic.']:correct>=7?['BRAIN MASTER','Excellent thinking. You solved most challenges.']:correct>=5?['SMART THINKER','A solid result. A little more practice will sharpen your skills.']:['BRAIN BUILDER','Keep practising. Every challenge is a chance to improve.']);
+ $('rank').innerHTML=rank[0]+' <em>!</em>';$('message').textContent=rank[1];show('result')}
+$('langToggle').onclick=()=>setLanguage(language==='en'?'hi':'en');$('start').onclick=start;$('retry').onclick=start;$('quit').onclick=()=>{clearInterval(timer);show('home')};$('skip').onclick=()=>{if(locked){return}answer(-1)};
+
+setLanguage(language);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.add('show')});
+$('installBtn').onclick=async()=>{if(!deferredInstall){alert(language==='hi'?'ब्राउज़र मेन्यू में “Add to Home screen” चुनें।':'Open your browser menu and choose “Add to Home screen”.');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.remove('show')};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+})();
+
+</script>
+</body>
+</html>
